@@ -49,6 +49,6 @@ jobs:
       # 依赖清单由 app+routes+utils 的第三方 import 实测枚举（2026-12-03），
       # 版本对齐 requirements.lock；新增依赖时同步这里，或改用 lock 全量安装
       - name: Install test deps (pinned to requirements.lock)
-        run: pip install fastapi==0.137.1 pydantic==2.13.4 httpx beautifulsoup4==4.15.0 python-docx==1.2.0 python-dotenv==1.0.0 ebooklib==0.20 mcp==1.27.2 pytest==9.0.3
+        run: pip install fastapi==0.137.1 pydantic==2.13.4 httpx==0.28.1 beautifulsoup4==4.15.0 python-docx==1.2.0 python-dotenv==1.0.0 ebooklib==0.20 mcp==1.27.2 pytest==9.0.3
       - name: Run smoke tests
         run: python -m pytest tests -q --tb=short
