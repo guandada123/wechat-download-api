@@ -36,3 +36,19 @@ jobs:
         # B608：rss_store 全部为 ? 占位符参数化查询（已人工核实，误报）；
         # B104：app.run(host=...) 开发服务器绑定，生产走 uvicorn/Docker。
         run: bandit -r . --skip B608,B104 -ll
+
+  smoke:
+    name: Smoke Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      # 冒烟只验证应用可起、OpenAPI 可生成、健康端点可响应——不触外部服务。
+      # 依赖清单由 app+routes+utils 的第三方 import 实测枚举（2026-12-03），
+      # 版本对齐 requirements.lock；新增依赖时同步这里，或改用 lock 全量安装
+      - name: Install test deps (pinned to requirements.lock)
+        run: pip install fastapi==0.137.1 pydantic==2.13.4 httpx beautifulsoup4==4.15.0 python-docx==1.2.0 python-dotenv==1.0.0 ebooklib==0.20 mcp==1.27.2 pytest==9.0.3
+      - name: Run smoke tests
+        run: pytest tests -q --tb=short
