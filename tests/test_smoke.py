@@ -4,6 +4,7 @@
 不依赖任何外部服务（DB/Redis/上游），只验证 FastAPI 应用本身能起。
 2026-12-03 审计 P2-11：此前零测试（公开仓 + 对外 API 服务）。
 """
+
 from fastapi.testclient import TestClient
 
 from app import app

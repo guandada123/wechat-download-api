@@ -51,4 +51,4 @@ jobs:
       - name: Install test deps (pinned to requirements.lock)
         run: pip install fastapi==0.137.1 pydantic==2.13.4 httpx beautifulsoup4==4.15.0 python-docx==1.2.0 python-dotenv==1.0.0 ebooklib==0.20 mcp==1.27.2 pytest==9.0.3
       - name: Run smoke tests
-        run: pytest tests -q --tb=short
+        run: python -m pytest tests -q --tb=short
