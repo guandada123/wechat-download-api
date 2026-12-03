@@ -4,6 +4,10 @@
 
 ### 微信公众号文章获取 · RSS 订阅 · 多格式导出
 
+> ⚠️ **本部署已下线（2026-12-03 归档）**：本地 5001 通道因微信风控（ret=200013、登录失效）于
+> 2026-10-20 停用，文章获取改走云 RSS 轨。仓库保留作为开源参考与历史归档，不再部署、不再开发。
+> 复用指引：若第三方需要自建，仍可参照本仓 Dockerfile 与 requirements.lock 自行部署。
+
 **完全开源 | 免费部署 | RSS 订阅 | 文章抓取 | 多格式导出 | 反风控**
 
 [![GitHub stars](https://img.shields.io/github/stars/tmwgsicp/wechat-download-api?style=for-the-badge&logo=github)](https://github.com/tmwgsicp/wechat-download-api/stargazers)
